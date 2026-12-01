@@ -1,0 +1,8 @@
+[
+  {"id": "p1", "environment": "production", "deployed": true, "incident": false},
+  {"id": "p2", "environment": "production", "deployed": true, "incident": true},
+  {"id": "p3", "environment": "production", "deployed": true, "incident": false},
+  {"id": "p4", "environment": "production", "deployed": true, "incident": false},
+  {"id": "x1", "environment": "preview", "deployed": true, "incident": false},
+  {"id": "x2", "environment": "production", "deployed": false, "incident": false}
+]
