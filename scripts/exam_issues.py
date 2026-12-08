@@ -7,13 +7,12 @@ import subprocess
 from pathlib import Path
 
 ISSUE_TOPICS = (
-    ("WEEK01", "배포 지표 산출"),
-    ("WEEK04", "이슈·PR과 비동기 인계"),
+    ("WEEK01", "DORA 지표와 OKR"),
+    ("WEEK04", "이슈·PR과 Trunk-Based Development"),
     ("WEEK06", "GitHub Actions 품질 게이트"),
     ("WEEK07", "워크플로우 실행 최적화"),
     ("WEEK08", "의존성 및 업데이트 정책"),
     ("WEEK09", "Vercel과 GitHub Pages 배포"),
-    ("WEEK12", "Shift-left 회귀 테스트"),
     ("WEEK10", "Feature Flag와 장애 폴백"),
     ("WEEK18", "Build-Measure-Learn 판단"),
 )
@@ -32,7 +31,7 @@ def questions(path: Path) -> list[tuple[str, str, str]]:
             week, title = match.groups()
             result.append((week, title, document[heading.end():end].strip()))
     if tuple(week for week, _, _ in result) != tuple(week for week, _ in ISSUE_TOPICS):
-        raise ValueError("Use the official PROBLEMS.md with nine exam sections in order.")
+        raise ValueError(f"Use the official PROBLEMS.md with {len(ISSUE_TOPICS)} exam sections in order.")
     return result
 
 

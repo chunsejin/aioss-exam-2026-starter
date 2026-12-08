@@ -1,17 +1,23 @@
 # AI OSS 실습시험 · 학생용 저장소
 
-60분 개인 실습시험(100점)의 준비용 템플릿입니다. 아래 절차로 개인 비공개 저장소를 만들고 환경을 점검합니다. 시험 시작 시 문제 PDF와 채점표를 제공합니다.
+60분 개인 실습시험의 학생용 골격입니다. 시험 시작 시 문제 PDF와 채점표를 제공합니다.
+
+## 시험 전 필수 확인
+
+1. 스타터 저장소의 **Invitation**을 받은 계정으로 로그인해 **Accept invitation**을 확인합니다.
+2. 스타터의 **Use this template → Create a new repository**에서 본인 계정의 **Private** 시험 저장소를 만듭니다.
+3. 본인 저장소의 **Settings → Collaborators → Add people**에서 **`jhparkland`를 필수 초대**합니다. 기존 채점 계정 `chunsejin`도 초대하고 Collaborators 화면에서 두 계정의 수락 상태를 확인합니다.
 
 ## 시험 전에 완료할 설정
 
 1. Git, GitHub CLI, Python 3.11 또는 3.12, Node.js 22와 npm을 설치합니다. `git config user.name`과 `git config user.email`을 확인합니다.
-2. 작업할 상위 디렉터리에서 GitHub에 로그인한 뒤 이 템플릿으로 개인 비공개 저장소를 생성합니다. 아래 명령은 PowerShell과 Bash에서 사용할 수 있습니다. `MY-EXAM-REPO`는 자신만의 저장소 이름으로 바꾸고, 교수자 계정 `chunsejin`을 Settings → Collaborators에서 초대합니다.
+2. 본인 시험 저장소를 PC에 복제합니다. `OWNER/MY-EXAM-REPO`를 방금 만든 비공개 저장소 이름으로 바꿉니다.
 
    ```shell
    gh auth login --hostname github.com
    gh auth status
    gh auth setup-git
-   gh repo create MY-EXAM-REPO --private --template chunsejin/aioss-exam-2026-starter --clone
+   gh repo clone OWNER/MY-EXAM-REPO
    cd MY-EXAM-REPO
    gh repo view --json nameWithOwner,visibility,defaultBranchRef
    gh issue list
@@ -24,7 +30,7 @@
    python -m pip install -r requirements.txt
    python -m ruff check app scripts tests
    python -m pytest -q
-   python scripts/build_site.py --sha local --out dist
+   python scripts/build_site.py --run-id local --out dist
    python -m uvicorn app.main:app
    ```
 
@@ -57,13 +63,14 @@
 
 ## 시험 중 GitHub CLI 사용
 
-시험 시작 후 자신의 저장소 이름으로 아래 명령을 실행합니다. 명령은 PDF의 문항에 대응하는 이슈 9개를 등록하며, 기존 이슈가 있으면 재사용합니다.
+시험 시작 후 자신의 저장소 이름으로 아래 명령을 실행합니다. 명령은 PDF의 문항에 대응하는 이슈 8개를 등록하며, 기존 이슈가 있으면 재사용합니다.
 
 ```shell
 python scripts/exam_issues.py --repo OWNER/REPO
 gh issue list --state open
 gh issue view ISSUE_NUMBER
 git switch -c exam/recommendation-release
+# 작은 단위로 커밋을 만든 뒤 푸시합니다.
 git push -u origin HEAD
 gh pr create --base main --title "feat: release recommendation v2" --body-file PATH_TO_PR_BODY
 gh issue comment ISSUE_NUMBER --body "진행 상황과 다음 확인 방법을 입력"
@@ -73,16 +80,15 @@ gh pr merge PR_NUMBER --squash --delete-branch
 gh issue list --state closed
 ```
 
-`PATH_TO_PR_BODY`에는 `.github/pull_request_template.md`의 항목을 사용해 변경 요약, 검증 명령, 롤백 계획, 완료한 이슈별 `Closes #번호`를 적습니다. PR 병합 외에 직접 종료할 때는 `gh issue close ISSUE_NUMBER --reason completed`를 사용합니다. **Open 3점**은 시험 중 생성한 이슈를, **Closed 3점**은 마감 전에 완료로 종료한 이슈를 평가합니다. 고유 주차 3개당 1점입니다.
+`PATH_TO_PR_BODY`에는 `.github/pull_request_template.md`의 항목을 사용해 변경 요약, 검증 명령, 롤백 계획, 완료한 이슈별 `Closes #번호`를 적습니다. PR 병합 외에 직접 종료할 때는 `gh issue close ISSUE_NUMBER --reason completed`를 사용합니다. **Open 3점**과 **Closed 3점**은 각각 기준을 충족한 고유 주차가 3개·6개·8개일 때 1·2·3점입니다. 제출에는 PR 번호, Actions 실행 번호와 운영 URL을 사용합니다.
 
 ## 골격 파일
 
 | 파일 | 시험 중 채울 내용 |
 | --- | --- |
-| `artifacts/baseline_metrics.json`, `EXAM_NOTES.md` | 배포 지표와 판단 근거 |
+| `artifacts/baseline_metrics.json`, `EXAM_NOTES.md` | DORA 지표, OKR, TBD 판단 근거 |
 | `.github/workflows/ci.yml`, `requirements-dev.txt`, `.github/dependabot.yml` | 품질 검증·배포 조건과 의존성 정책 |
-| `tests/unit/test_rollout.py`, `tests/integration/test_api.py` | 지정된 테스트 자리의 `pytest.skip`을 실제 단언으로 교체 |
 | `app/feature_flags.py`, `app/main.py` | 기본 OFF, 버킷 롤아웃과 모델 폴백 |
 | `scripts/collect_experiment.py` | 이벤트 집계와 출시 판단 |
 
-시험 전 기본 검사에서는 기존 API의 네 가지 검증이 통과하고, 두 회귀 테스트 자리에는 `SKIPPED`가 표시됩니다. 상태 확인 API, 고정 점수 모델, 사이트 빌드와 배포 SHA 검증은 그대로 사용할 수 있습니다.
+시험 전 기본 검사에서는 제공된 검증 네 건이 통과합니다. 상태 확인 API, 고정 점수 모델, 사이트 빌드와 배포 실행 번호 검증을 제공합니다.

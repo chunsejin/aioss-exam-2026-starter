@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sha", required=True)
+    parser.add_argument("--run-id", required=True)
     parser.add_argument("--out", type=Path, default=Path("dist"))
     args = parser.parse_args()
 
     path = ROOT / "artifacts/experiment.json"
-    data = {"sha": args.sha}
+    data = {"run_id": args.run_id}
     summary = "<p>실험 결과가 아직 없습니다.</p>"
     if path.is_file():
         experiment = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -42,7 +42,7 @@ def main() -> None:
 </style>
 <main>
   <h1>추천 서비스 릴리스</h1>
-  <p>커밋 <code>{escape(args.sha)}</code></p>
+  <p>배포 실행 번호 <code>{escape(args.run_id)}</code></p>
   <h2>실험 요약</h2>
   {summary}
   <p><a href="./release.json">릴리스 데이터 (JSON)</a></p>

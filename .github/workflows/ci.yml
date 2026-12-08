@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build site
-        run: python scripts/build_site.py --sha "$GITHUB_SHA" --out dist
+        run: python scripts/build_site.py --run-id "$GITHUB_RUN_ID" --out dist
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
@@ -60,7 +60,7 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          printf 'RELEASE_SHA = "%s"\n' "$GITHUB_SHA" > app/_release.py
+          printf 'RELEASE_RUN_ID = "%s"\n' "$GITHUB_RUN_ID" > app/_release.py
           npx --yes vercel@58.8.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
           npx --yes vercel@58.8.0 build --prod --token="$VERCEL_TOKEN"
           npx --yes vercel@58.8.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
@@ -68,7 +68,7 @@ jobs:
         env:
           RELEASE_URL: ${{ vars.VERCEL_PRODUCTION_URL }}
         run: |
-          python3 scripts/verify_release.py "${RELEASE_URL%/}/health" "$GITHUB_SHA" --health
+          python3 scripts/verify_release.py "${RELEASE_URL%/}/health" "$GITHUB_RUN_ID" --health
           printf 'Vercel: %s\n' "$RELEASE_URL" >> "$GITHUB_STEP_SUMMARY"
 
   pages:
@@ -92,5 +92,5 @@ jobs:
         env:
           RELEASE_URL: ${{ steps.publish.outputs.page_url }}
         run: |
-          python3 scripts/verify_release.py "${RELEASE_URL%/}/release.json" "$GITHUB_SHA"
+          python3 scripts/verify_release.py "${RELEASE_URL%/}/release.json" "$GITHUB_RUN_ID"
           printf 'Pages: %s\n' "$RELEASE_URL" >> "$GITHUB_STEP_SUMMARY"

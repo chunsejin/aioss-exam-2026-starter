@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Query
 
-from app._release import RELEASE_SHA
+from app._release import RELEASE_RUN_ID
 from app.service import RecommendationResult, old_recommender
 
 app = FastAPI(title="AI OSS Recommendation API", version="0.1.0")
@@ -8,7 +8,7 @@ app = FastAPI(title="AI OSS Recommendation API", version="0.1.0")
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "sha": RELEASE_SHA}
+    return {"status": "ok", "run_id": RELEASE_RUN_ID}
 
 
 @app.get("/recommendation")
