@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -20,3 +21,7 @@ def test_existing_route_defaults_to_baseline(monkeypatch) -> None:
     response = client.get("/recommendation", params={"user_id": "demo-user"})
     assert response.status_code == 200
     assert response.json()["model"] == "baseline-v1"
+
+
+def test_recommendation_model_switch(monkeypatch) -> None:
+    pytest.skip("TODO WEEK12: assert HTTP 200 and model selection for OFF and ON")

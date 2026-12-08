@@ -19,11 +19,7 @@ jobs:
           python-version: '3.12'
       - name: Local starter
         run: |
-          if [ -f requirements-dev.txt ]; then
-            python -m pip install -r requirements-dev.txt
-          else
-            python -m pip install -r requirements.txt
-          fi
+          python -m pip install -r requirements.txt -r requirements-dev.txt
           python -m pytest -q
           python scripts/build_site.py --sha "$GITHUB_SHA" --out dist
       - name: GitHub Pages access

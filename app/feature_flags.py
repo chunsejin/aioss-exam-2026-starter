@@ -1,3 +1,3 @@
 def is_next_recommender_enabled(user_id: str) -> bool:
-    # Starter behavior: every user receives the existing model.
+    # TODO WEEK10: implement the flag and deterministic rollout contract.
     return False

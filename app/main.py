@@ -13,5 +13,5 @@ def health() -> dict[str, str]:
 
 @app.get("/recommendation")
 def recommendation(user_id: str = Query(..., min_length=3)) -> RecommendationResult:
-    # Starter behavior: route all traffic to the existing model.
+    # TODO WEEK10: select the model and handle a failure of the new model.
     return old_recommender(user_id)
