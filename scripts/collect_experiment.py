@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def summarize(events: list[dict[str, str]]) -> dict[str, object]:
-    # TODO WEEK18: aggregate model conversion and make the release decision.
+    # TODO WEEK18: compute both lift metrics and make the release decision.
     raise NotImplementedError("Implement experiment aggregation")
 
 

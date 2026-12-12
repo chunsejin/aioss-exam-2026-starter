@@ -10,6 +10,17 @@
 2. 스타터의 **Use this template → Create a new repository**에서 본인 계정의 **Private** 시험 저장소를 만듭니다.
 3. 본인 저장소의 **Settings → Collaborators → Add people**에서 **`jhparkland`를 필수 초대**합니다. 기존 채점 계정 `chunsejin`도 초대하고 Collaborators 화면에서 두 계정의 수락 상태를 확인합니다.
 
+## 시험 전에 열어 둘 강의자료
+
+다음 네 구간을 본인 계정에서 열어 봅니다. 접근 권한이 없다면 시험 시작 전에 담당자에게 자료를 요청하세요. AI 도구에는 공유가 허용된 범위에서 해당 구간을 함께 제공합니다. 직접 읽고 규칙을 적용해도 됩니다.
+
+- [WEEK04 · 비동기 작업의 맥락과 다음 조치](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/4%20Asynchronous%20Work%20Collaborate%20from%20Anywhere.md#L656-L690)
+- [WEEK09 · Health Check & Rollback](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/9%20Deploying%20to%20Any%20Platform.md#L715-L739)
+- [WEEK10 · CanaryRelease 클래스의 stages 배열](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/10%20Feature%20Flags%20and%20the%20Feature%20Lifecycle.md#L499-L522)
+- [WEEK18 · A/B 테스팅의 improvement 계산식](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/18%20Lean%20Product%20Development%20and%20Lean%20Startup.md#L357-L401)
+
+시험 PDF에서 정한 참조 구간을 적용합니다. 수업 예제와 비슷한 다른 설정을 사용하면 훈련이나 비공개 검사에서 실패할 수 있습니다. 강의자료 열람과 AI 첨부 여부는 수집하지 않습니다.
+
 ## 시험 전에 완료할 설정
 
 1. Git, GitHub CLI, Python 3.11 또는 3.12, Node.js 22와 npm을 설치합니다. `git config user.name`과 `git config user.email`을 확인합니다.
@@ -74,8 +85,15 @@ python scripts/exam_issues.py --repo OWNER/REPO
 gh issue list --state open
 gh issue view ISSUE_NUMBER
 git switch -c exam/recommendation-release
-# 작은 단위로 커밋을 만든 뒤 푸시합니다.
 git push -u origin HEAD
+gh workflow run drill.yml --ref exam/recommendation-release
+gh run list --workflow drill.yml --branch exam/recommendation-release
+# 첫 실패를 확인하고 WEEK09 이슈에 기록한 뒤 설정을 변경합니다.
+git add ops/recovery.json
+git commit -m "fix: update recovery policy"
+git push
+# 수정 후 자동 실행을 확인하고 복구 기록을 남깁니다.
+# 이후 다른 문항도 작은 커밋으로 작업하고 push합니다.
 gh pr create --base main --title "feat: release recommendation v2" --body-file PATH_TO_PR_BODY
 gh issue comment ISSUE_NUMBER --body "진행 상황과 다음 확인 방법을 입력"
 gh run list --workflow ci.yml
@@ -85,6 +103,21 @@ gh issue list --state closed
 ```
 
 `PATH_TO_PR_BODY`에는 `.github/pull_request_template.md`의 항목을 사용해 변경 요약, 검증 명령, 롤백 계획, 완료한 이슈별 `Closes #번호`를 적습니다. PR 병합 외에 직접 종료할 때는 `gh issue close ISSUE_NUMBER --reason completed`를 사용합니다. **Open 3점**과 **Closed 3점**은 각각 기준을 충족한 고유 주차가 3개·6개·8개일 때 1·2·3점입니다. 제출에는 PR 번호, Actions 실행 번호와 운영 URL을 사용합니다.
+
+## 시험 중 진행 기록
+
+작업 브랜치 이름은 `exam/`으로 시작합니다. 처음 실행한 `drill.yml`의 실패는 시험에 포함된 훈련입니다. 같은 브랜치에서 `ops/recovery.json`을 수정해 push하면 훈련이 자동으로 실행됩니다. 미실행 시 같은 브랜치에서 다시 dispatch합니다. 스크립트와 훈련 워크플로 파일은 그대로 둡니다. 운영 서비스나 실제 Secret은 변경하지 않습니다.
+
+아래 명령에서 N과 M은 각각 WEEK09와 WEEK18의 실제 이슈 번호입니다. RUN_URL은 해당 GitHub Actions 실행 화면의 전체 주소입니다. 각 댓글은 실제 시점에 한 번씩 별도로 작성합니다. 문구를 자신의 관찰 내용으로 바꾸세요.
+
+```shell
+gh issue comment N --body "[INCIDENT] RUN_URL 증상과 원인 가설, 복구 계획"
+gh issue comment N --body "[RECOVERED] RUN_URL 복구 결과와 남은 확인 사항"
+gh issue comment M --body "[START] 가설과 확인할 지표"
+gh issue comment M --body "[CHECK] 실제 측정값과 다음 행동"
+```
+
+학생 본인 계정으로 시험 중에 작성한 원본 댓글을 확인합니다. 누락한 내용은 새 댓글로 남기고, PR을 병합하거나 이슈를 닫기 전에 기록을 마칩니다. 실패를 기록한 뒤 복구 실행을 시작하세요. 두 실행의 URL은 서로 달라야 합니다.
 
 ## 마지막 3분 · 제출
 
@@ -96,6 +129,7 @@ gh issue list --state closed
 | --- | --- |
 | `artifacts/baseline_metrics.json`, `EXAM_NOTES.md` | DORA 지표, OKR, TBD 판단 근거 |
 | `.github/workflows/ci.yml`, `requirements-dev.txt`, `.github/dependabot.yml` | 품질 검증·배포 조건과 의존성 정책 |
+| `ops/recovery.json` | 강의의 상태 점검 주기와 자동 복구 설정 |
 | `app/feature_flags.py`, `app/main.py` | 기본 OFF, 버킷 롤아웃과 모델 폴백 |
 | `scripts/collect_experiment.py` | 이벤트 집계와 출시 판단 |
 

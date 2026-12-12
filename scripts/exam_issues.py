@@ -56,6 +56,12 @@ def main() -> int:
             (week, title, f"시험 문제 PDF의 {week} 요구사항과 완료 조건에 따라 이 항목을 처리합니다.")
             for week, title in ISSUE_TOPICS
         ]
+        reminders = {
+            "WEEK09": "실패 직후 [INCIDENT], 수정 실행 성공 후 [RECOVERED]로 각각 실행 URL과 관찰 내용을 남기세요.",
+            "WEEK18": "집계 전에 [START]로 가설을 남기고, 검증 후 [CHECK]로 지표와 판단을 남기세요.",
+        }
+        tasks = [(week, title, (body + "\n\n" + reminders.get(week, "")).strip())
+                 for week, title, body in tasks]
         if args.dry_run:
             for week, title, _ in tasks:
                 print(f"[{week}] {title}")

@@ -1,0 +1,19 @@
+name: Campus recovery drill
+on:
+  workflow_dispatch:
+  push:
+    branches: ['exam/**']
+    paths: ['ops/recovery.json']
+
+permissions:
+  contents: read
+
+jobs:
+  recovery:
+    if: startsWith(github.ref, 'refs/heads/exam/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recovery check
+        run: python3 scripts/recovery_drill.py
