@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import time
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -19,7 +20,9 @@ def main() -> None:
         try:
             with urlopen(request, timeout=8) as response:
                 payload = json.load(response)
-            if payload.get("run_id") == args.run_id and (not args.health or payload.get("status") == "ok"):
+            if (payload.get("campus_id") == os.getenv("CAMPUS_ID", "local")
+                    and payload.get("run_id") == args.run_id
+                    and (not args.health or payload.get("status") == "ok")):
                 print(f"Verified run {args.run_id} at {args.url}")
                 return
         except (URLError, TimeoutError, ValueError, AttributeError):

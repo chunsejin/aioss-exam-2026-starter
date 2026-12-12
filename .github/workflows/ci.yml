@@ -3,6 +3,7 @@ name: Quality and release
 on:
   # WEEK06: set the two graded events and their branch filters.
   workflow_dispatch:
+  # Keep paths-ignore: ['summary.JSON'] under push to avoid redeploying a receipt.
 
 # WEEK07: set workflow concurrency here.
 permissions:
@@ -37,7 +38,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify campus
+        env:
+          CAMPUS_PARTNER_KEY: ${{ secrets.CAMPUS_PARTNER_KEY }}
+          CAMPUS_ID: ${{ vars.CAMPUS_ID }}
+        run: python3 scripts/campus.py
       - name: Build site
+        env:
+          CAMPUS_ID: ${{ vars.CAMPUS_ID }}
         run: python scripts/build_site.py --run-id "$GITHUB_RUN_ID" --out dist
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
@@ -54,18 +62,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify campus
+        env:
+          CAMPUS_PARTNER_KEY: ${{ secrets.CAMPUS_PARTNER_KEY }}
+          CAMPUS_ID: ${{ vars.CAMPUS_ID }}
+        run: python3 scripts/campus.py
       - name: Deploy Vercel production
         env:
+          CAMPUS_ID: ${{ vars.CAMPUS_ID }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           printf 'RELEASE_RUN_ID = "%s"\n' "$GITHUB_RUN_ID" > app/_release.py
+          printf 'CAMPUS_ID = "%s"\n' "$CAMPUS_ID" >> app/_release.py
           npx --yes vercel@58.8.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
           npx --yes vercel@58.8.0 build --prod --token="$VERCEL_TOKEN"
           npx --yes vercel@58.8.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
       - name: Smoke Vercel
         env:
+          CAMPUS_ID: ${{ vars.CAMPUS_ID }}
           RELEASE_URL: ${{ vars.VERCEL_PRODUCTION_URL }}
         run: |
           python3 scripts/verify_release.py "${RELEASE_URL%/}/health" "$GITHUB_RUN_ID" --health
@@ -90,6 +106,7 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Smoke Pages
         env:
+          CAMPUS_ID: ${{ vars.CAMPUS_ID }}
           RELEASE_URL: ${{ steps.publish.outputs.page_url }}
         run: |
           python3 scripts/verify_release.py "${RELEASE_URL%/}/release.json" "$GITHUB_RUN_ID"

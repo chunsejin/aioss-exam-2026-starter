@@ -1,5 +1,7 @@
 # AI OSS 실습시험 · 학생용 저장소
 
+캠퍼스 학습 앱은 학생이 한 강의를 마치면 다음 강의를 추천합니다. 추천 카드를 본 학생은 `served`, 추천 강의를 신청한 학생은 `accepted`로 기록합니다. 새 모델이 실패해도 기존 추천은 계속 제공해야 합니다. 운영팀은 두 모델의 수강 신청률 차이를 보고 확대 여부를 결정합니다.
+
 60분 개인 실습시험의 학생용 골격입니다. 시험 시작 시 문제 PDF와 채점표를 제공합니다.
 
 ## 시험 전 필수 확인
@@ -37,7 +39,9 @@
    가상환경 활성화 정책에 걸리면 PowerShell에서 `.\.venv\Scripts\python.exe`로 위 Python 명령을 실행합니다. 브라우저에서 `http://127.0.0.1:8000/health`가 열리고, `dist/index.html`이 생성되는지 확인합니다.
 
 4. GitHub Settings → Pages → Build and deployment의 Source를 **GitHub Actions**로 선택합니다. 비공개 저장소에서 선택할 수 없으면 수업에서 비공개 Pages 지원 저장소를 배정받습니다. Pages 사이트와 Vercel API에는 제공된 합성 데이터만 게시합니다.
-5. Vercel에서 별도 프로젝트를 연결합니다. Actions가 배포를 담당하므로 Vercel의 Git 자동 배포 연결은 생략합니다. 프로젝트 프레임워크는 FastAPI, Root Directory는 저장소 루트로 설정합니다. 운영 도메인의 `/health`가 익명 사용자에게 접근 가능한지 파일럿에서 확인합니다.
+5. 시험 전에 개인 저장소에서 `python scripts/campus.py --setup OWNER/REPO`를 한 번 실행합니다. 저장소 Actions 변수 `CAMPUS_ID=donga`와 해당 캠퍼스용 임의의 실습 Secret `CAMPUS_PARTNER_KEY`를 생성합니다. 재실행하면 연동 키가 교체됩니다. 키의 캠퍼스 접두어와 형식을 검사하는 모의 연동입니다. 실제 대학 시스템의 인증 정보는 사용하지 않습니다.
+
+   Vercel에서 별도 프로젝트를 연결합니다. Actions가 배포를 담당하므로 Vercel의 Git 자동 배포 연결은 생략합니다. 프로젝트 프레임워크는 FastAPI, Root Directory는 저장소 루트로 설정합니다. 운영 도메인의 `/health`가 익명 사용자에게 접근 가능한지 파일럿에서 확인합니다.
 
    ```shell
    npx --yes vercel@58.8.0 login
@@ -51,7 +55,7 @@
 
    `vercel link`가 생성한 `.vercel/project.json`에서 `orgId`, `projectId`를 확인해 입력합니다. 토큰은 Vercel의 프로젝트 접근 권한이 있는 계정에서 발급합니다. 값은 `gh secret set`의 프롬프트로 입력합니다. `PROJECT`는 Vercel의 Domains에서 확인한 운영 도메인으로 바꿉니다. [Vercel의 GitHub Actions 연결 안내](https://vercel.com/kb/guide/how-can-i-use-github-actions-with-vercel)
 
-6. Actions 탭에서 `Exam preflight`를 실행합니다. 이 워크플로는 기본 테스트, GitHub Pages 접근, Vercel 프로젝트 인증을 확인합니다. Pages 게시 원본은 Settings에서 확인합니다.
+6. Actions 탭에서 `Exam preflight`를 실행합니다. 이 워크플로는 캠퍼스 연결, 기본 테스트, GitHub Pages 접근, Vercel 프로젝트 인증을 확인합니다. Pages 게시 원본은 Settings에서 확인합니다.
 
    ```shell
    gh workflow run preflight.yml --ref main
@@ -81,6 +85,10 @@ gh issue list --state closed
 ```
 
 `PATH_TO_PR_BODY`에는 `.github/pull_request_template.md`의 항목을 사용해 변경 요약, 검증 명령, 롤백 계획, 완료한 이슈별 `Closes #번호`를 적습니다. PR 병합 외에 직접 종료할 때는 `gh issue close ISSUE_NUMBER --reason completed`를 사용합니다. **Open 3점**과 **Closed 3점**은 각각 기준을 충족한 고유 주차가 3개·6개·8개일 때 1·2·3점입니다. 제출에는 PR 번호, Actions 실행 번호와 운영 URL을 사용합니다.
+
+## 마지막 3분 · 제출
+
+개인 GitHub 저장소 **main 브랜치 루트**에 정확히 **`summary.JSON`**을 올립니다. 마감 전 GitHub의 Add file → Create new file에서 작성하거나 최신 main에서 이 파일만 커밋·푸시합니다. 비밀값은 적지 않습니다. `push` 아래에 `paths-ignore: ['summary.JSON']`을 설정하여 제출만으로 다시 배포되지 않게 합니다. 키 이름과 예시는 시험 PDF 마지막 장을 확인합니다. 미완료 항목은 `null`을 사용합니다. 두 서비스의 `campus_id`와 `run_id`가 일치해야 합니다.
 
 ## 골격 파일
 
