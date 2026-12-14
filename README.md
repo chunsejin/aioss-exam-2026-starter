@@ -1,8 +1,10 @@
 # AI OSS 실습시험 · 학생용 저장소
 
+**[학생용 시험문제 PDF 열기](AIOSS-2026-Exam-Questions.pdf)** · 19쪽 · 60분 · 100점　|　[필수 강의자료](lectures/README.md)
+
 캠퍼스 학습 앱은 학생이 한 강의를 마치면 다음 강의를 추천합니다. 추천 카드를 본 학생은 `served`, 추천 강의를 신청한 학생은 `accepted`로 기록합니다. 새 모델이 실패해도 기존 추천은 계속 제공해야 합니다. 운영팀은 두 모델의 수강 신청률 차이를 보고 확대 여부를 결정합니다.
 
-60분 개인 실습시험의 학생용 골격입니다. 시험 시작 시 문제 PDF와 채점표를 제공합니다.
+시험문제 PDF는 저장소 루트에 있습니다. `Use this template`으로 만든 개인 저장소에도 함께 복사됩니다. 이미 개인 저장소를 만들었다면 [스타터에서 PDF를 직접 열어 보세요](https://github.com/chunsejin/aioss-exam-2026-starter/blob/main/AIOSS-2026-Exam-Questions.pdf). 시험 시작 후에 이슈를 만들고 작업하세요.
 
 ## 시험 전 필수 확인
 
