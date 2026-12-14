@@ -7,19 +7,21 @@
 ## 시험 전 필수 확인
 
 1. 스타터 저장소의 **Invitation**을 받은 계정으로 로그인해 **Accept invitation**을 확인합니다.
-2. 스타터의 **Use this template → Create a new repository**에서 본인 계정의 **Private** 시험 저장소를 만듭니다.
+2. 스타터의 **Use this template → [Create a new repository](https://github.com/chunsejin/aioss-exam-2026-starter/generate)**에서 본인 계정의 **Private** 시험 저장소를 만듭니다.
 3. 본인 저장소의 **Settings → Collaborators → Add people**에서 **`jhparkland`를 필수 초대**합니다. 기존 채점 계정 `chunsejin`도 초대하고 Collaborators 화면에서 두 계정의 수락 상태를 확인합니다.
 
-## 시험 전에 열어 둘 강의자료
+## 강의자료 활용 필수
 
-다음 네 구간을 본인 계정에서 열어 봅니다. 접근 권한이 없다면 시험 시작 전에 담당자에게 자료를 요청하세요. AI 도구에는 공유가 허용된 범위에서 해당 구간을 함께 제공합니다. 직접 읽고 규칙을 적용해도 됩니다.
+**시험 전 [강의자료 목록](lectures/README.md)에서 네 주차의 필수 구간을 모두 열어 두세요.** `Use this template`으로 만든 개인 저장소에는 원문과 필수 구간이 함께 복사됩니다. 별도의 강의 저장소 권한은 필요하지 않습니다.
 
-- [WEEK04 · 비동기 작업의 맥락과 다음 조치](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/4%20Asynchronous%20Work%20Collaborate%20from%20Anywhere.md#L656-L690)
-- [WEEK09 · Health Check & Rollback](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/9%20Deploying%20to%20Any%20Platform.md#L715-L739)
-- [WEEK10 · CanaryRelease 클래스의 stages 배열](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/10%20Feature%20Flags%20and%20the%20Feature%20Lifecycle.md#L499-L522)
-- [WEEK18 · A/B 테스팅의 improvement 계산식](https://github.com/chunsejin/aioss/blob/d71f99c8d47960f6068ab7ecc9e66ce3e5bffe3e/slides-md/18%20Lean%20Product%20Development%20and%20Lean%20Startup.md#L357-L401)
+- [WEEK04 · 비동기 작업의 맥락과 다음 조치](lectures/required/WEEK04.md)
+- [WEEK09 · Health Check & Rollback](lectures/required/WEEK09.md)
+- [WEEK10 · CanaryRelease 클래스의 stages 배열](lectures/required/WEEK10.md)
+- [WEEK18 · A/B 테스팅의 improvement 계산식](lectures/required/WEEK18.md)
 
-시험 PDF에서 정한 참조 구간을 적용합니다. 수업 예제와 비슷한 다른 설정을 사용하면 훈련이나 비공개 검사에서 실패할 수 있습니다. 강의자료 열람과 AI 첨부 여부는 수집하지 않습니다.
+AI를 사용할 때도 강의 예시의 설정값과 계산식을 확인하세요. 다른 값을 적용하면 복구 훈련이나 비공개 검사에서 실패할 수 있습니다. 강의자료 열람과 AI 첨부 여부는 수집하지 않습니다.
+
+이미 개인 저장소를 만들었는데 `lectures/` 폴더가 없다면 [스타터의 강의자료 목록](https://github.com/chunsejin/aioss-exam-2026-starter/tree/main/lectures)에서 바로 열어 보세요. 기존 작업을 유지하고 저장소를 다시 만들지 마세요.
 
 ## 시험 전에 완료할 설정
 
